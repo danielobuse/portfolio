@@ -167,8 +167,29 @@ h2 {
 
 /* About and contact */
 .about-text { max-width: 62ch; margin-left: 1.4rem; font-size: 1.1rem; }
-#contact .btn { margin-left: 1.4rem; }
-.email-line { margin: 1rem 0 0 1.4rem; color: var(--muted); }
+.contact-list {
+  list-style: none;
+  margin-left: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  max-width: 900px;
+}
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--panel);
+  border-left: 4px solid var(--ember);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.contact-link svg { flex: none; color: var(--ember); }
+.contact-link:hover { background: var(--ember); color: #120a03; }
+.contact-link:hover svg { color: #120a03; }
+.contact-text { display: flex; flex-direction: column; min-width: 0; }
+.contact-text span { overflow-wrap: anywhere; }
+.contact-link:not(:hover) .contact-text span { color: var(--muted); }
 
 footer {
   text-align: center;
